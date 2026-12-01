@@ -82,7 +82,9 @@ src/
 
 ## Tests
 
+- **[Jest](https://jestjs.io/)** avec le preset **[jest-expo](https://docs.expo.dev/develop/unit-testing/)** et **[React Native Testing Library](https://callstack.github.io/react-native-testing-library/)** pour les composants et les hooks
 - **Cible : 60–70% de couverture globale**
+- **Seuil bloquant** (`coverageThreshold` de Jest) : 60% des lignes, des instructions et des fonctions, 50% des branches
 - Les fonctions de mapping DTO↔domaine et les utils visent 100% (fonctions pures)
 - Les appels API sont mockés dans les tests — pas de dépendance à un serveur
 - Les modules natifs (GPS, caméra) sont mockés via `jest.mock`
@@ -91,8 +93,8 @@ src/
 Nommage : `describe` par unité testée, `it` en langage naturel
 
 ```bash
-npx jest
-npx jest --coverage
+pnpm test            # jest --ci
+pnpm test:coverage   # jest --ci --coverage, échoue sous le seuil
 ```
 
 ---
@@ -112,8 +114,7 @@ npx jest --coverage
 | Typage | `tsc --noEmit` |
 | Lint | ESLint (config Expo) |
 | Formatage | Prettier |
-| Tests | `jest --ci` |
-| Couverture < 60% | `jest --coverage` (warning) |
+| Tests et couverture | `jest --ci --coverage` (échoue si un test est rouge ou sous 60% lignes / instructions / fonctions, 50% branches) |
 | Build EAS | `eas build --profile preview` (sur `main` uniquement) |
 
 ---
